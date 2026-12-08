@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""S51: checks requested in the professor's final review (2026-12-07). No new model training.
+"""S51: additional checks (2026-12-07). No new model training.
 
 1. Cancelled-only same-match result (M1-M7) for every head: k rank-1, one-sided exact binomial p (null 1/4),
    player-level AUC (S vs C1-C3), from the stored player scores in results_p/new_matches_eval_p.json.

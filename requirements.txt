@@ -1,3 +1,3 @@
 # verify_package.py: Python 3.8+ standard library only
 # experiment code (data, features and checkpoints are not included):
-#   numpy>=2.0, scipy, scikit-learn, torch==2.5.1, pytorchvideo (local hub i3d_r50), opencv-python, av (PyAV, s32), einops, matplotlib, ipdb
+#   numpy>=2.0, scipy, scikit-learn, torch==2.5.1, torchvision, pytorchvideo (local hub i3d_r50), opencv-python, av (PyAV, s32), einops, matplotlib, tqdm, visdom, ipdb

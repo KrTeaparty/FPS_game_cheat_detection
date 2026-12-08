@@ -1,6 +1,6 @@
 # Code for "Beyond clip accuracy: HUD shortcut auditing and same-match evaluation for video-based first-person shooter cheat detection"
 
-This repository holds the analysis code, the extracted I3D features (as release assets) and an anonymized subset of the video clips used in the paper. The scripts are the ones that were executed, with machine-specific absolute paths replaced by environment variables (see Notes). `ORIGINAL_SHA256.txt` lists the SHA-256 of each script as executed.
+This repository holds the analysis code, the extracted I3D features (as release assets) and an anonymized subset of the video clips used in the paper. The scripts are the ones that were executed, with machine-specific absolute paths replaced by environment variables (see Notes). `ORIGINAL_SHA256.txt` lists the SHA-256 of each file before the path replacement (as executed for the scripts).
 
 The code of the earlier version of this project (master's thesis) is kept in the git history, at commit `ffc9bc9e`.
 
@@ -8,19 +8,19 @@ The code of the earlier version of this project (master's thesis) is kept in the
 ### Sample clips (`Sample_data/`)
 Ten clips from the internal data set, chosen at random (5 Normal, 5 Cheat), 1920x1080 at 30 fps. `clips.csv` gives each clip's class and the cross-validation fold in which it was a test clip.
 - The HUD regions removed by mask P are painted black.
-- Player name tags above characters are pixelated. Boxes were marked by hand on every frame and checked frame by frame.
+- Player name tags above characters are pixelated. The boxes were marked on every frame by visual inspection, not by an automatic text detector, and every output frame was checked again.
 - The outlines visible through walls come from the replay viewer's x-ray option used when the videos were rendered, not from a cheat.
 
 ### Extracted I3D features (release assets)
-The features are attached to the GitHub release [`features-v1`](https://github.com/KrTeaparty/FPS_game_cheat_detection/releases/tag/features-v1). Each `.npy` file is a float32 array of shape (number of snippets, 1024).
+The features are attached to the GitHub release [`features-v1`](https://github.com/KrTeaparty/FPS_game_cheat_detection/releases/tag/features-v1). They were extracted with the fine-tuned I3D backbone with mask P applied, the setting of the main results. Each `.npy` file is a float32 array of shape (number of snippets, 1024).
 
 | File | Contents |
 |---|---|
-| `features_internal_s8.zip` (426 MB) | `internal_s8/`: 3,580 internal clips, stride 8 (2,131 Cheat, 1,449 Normal; 3,513 used in the analysis). `clips.csv`: class, match, anonymous player cluster (254), test fold, whether the clip is in the analysis. `mask_P.json`: mask P rectangles as (y1, y2, x1, x2) in the 224x224 input |
+| `features_internal_s8.zip` (426 MB) | `internal_s8/`: 3,580 internal clips, stride 8 (2,131 Cheat, 1,449 Normal; 3,513 used in the analysis). `clips.csv`: class, match, anonymous player cluster (254 in all, 251 in the analysis), test fold, whether the clip is in the analysis. Cheat clips and matches are named `Bot_*`. `mask_P.json`: mask P rectangles as (y1, y2, x1, x2) in the 224x224 input |
 | `features_samematch_s1_controls.zip` (1.57 GB) | `samematch_s1/`: control players of matches M1–M8, stride 1 |
-| `features_samematch_s1_cheaters_normal_pro.zip` (1.34 GB) | `samematch_s1/`: cheaters of M1–M8, players of normal matches, and professional matches, stride 1 |
+| `features_samematch_s1_cheaters_normal_pro.zip` (1.34 GB) | `samematch_s1/`: cheaters of M1–M8, players of normal matches, and one professional match, stride 1 |
 
-`samematch_s1/rounds.csv` (in both same-match archives) lists each file's group (`cheat`, `ctrl`, `norm`, `pro`), match, role and round, and whether the match was cancelled for cheating. Roles: `S` is the cheater evaluated in the paper, `S2` a second cheater in the same match, `C1`–`C3` the controls, `K1`–`K3` players of normal matches. Extract both archives into the same folder.
+`samematch_s1/rounds.csv` (in both same-match archives) lists each file's group (`cheat`, `ctrl`, `norm`, `pro`), match, role and round, and whether the match was cancelled for cheating. Roles: `S` is the cheater evaluated in the paper, `S2` a second cheater in the same match, `C1`–`C3` the controls, `K1`–`K3` players of normal matches. Role is blank for the professional match, and `cancelled_for_cheating` is blank for normal and professional matches. Extract both archives into the same folder.
 
 SHA-256 of the archives:
 ```
@@ -72,7 +72,7 @@ Uses the Python standard library only. Exit code 0 and `"pass": true` mean every
 | Run order | `run_full_p.sh`, `run_after_full_p.sh`, `run_report_p.sh`, `run_chain_extract.sh`, `run_p_probe_ft0.sh`, `run_s31_hud.sh`, `run_new_matches.sh` |
 
 ## Notes
-- Set these environment variables before running: `REPO_ROOT` (folder that contains `raw_data/`, the raw videos, which are not released), `EXP_ROOT` (experiment folder that contains `rev3_clean_rerun_and_control/`), `TORCH_HUB_DIR` (local copy of facebookresearch/pytorchvideo), `PYTHON` (interpreter for the `run_*.sh` scripts). The scripts read raw videos and intermediate results that are not released; the extracted features above are the inputs of the head training and evaluation steps.
+- Set these environment variables before running: `REPO_ROOT` (folder that contains `raw_data/`, the raw videos, which are not released), `EXP_ROOT` (experiment folder that contains `rev3_clean_rerun_and_control/`), `TORCH_HUB_DIR` (local copy of facebookresearch/pytorchvideo), `PYTHON` (interpreter for the `run_*.sh` scripts). The scripts read raw videos and intermediate results that are not released; the extracted features above correspond to the inputs of the head training and evaluation steps, but running the scripts on them requires adapting the paths in `code/p/v3_common.py`. The scripts in `code/p/` import modules from `code/base/`, so add `code/base` (and `code/p`) to `PYTHONPATH`.
 - Results with mask P were produced with the environment variable `MASK_VARIANT=p` (results folder `results_p/`; the default is the narrower mask). The narrower-mask leak checks (s22–s24) ran with the default.
 - `s43_expanded_eval.py` reads an author identifier from the environment variable `AUTHOR_KEY`; no player names are stored in the code.
 

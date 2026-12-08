@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """S49: same-match evaluation including newly collected cancelled matches (M6, M7, ...), 2026-12-01.
 
-Per the professor's reply (2026-12-01): analyse the new matches alone and combined with the earlier matches.
+Analyses the new matches alone and combined with the earlier matches.
 Every protocol/mN_recording_metadata.csv (N >= 3) is picked up automatically; M1/M2 come from the original metadata.
 Scoring for the MIL heads is identical to s19/s43 (P checkpoints, 5-fold ensemble, 26-window chunks, round mean,
 player mean); UR-DMU seg16 is the main head. The normal-only Mahalanobis score (s45 fixed method: internal Normal +
