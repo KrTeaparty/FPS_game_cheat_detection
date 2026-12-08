@@ -10,7 +10,7 @@ Ensemble = mean of the 5 fold models' chunk probabilities.
 Alarm thresholds: 0.50, and per fold model the score at which ITS OWN internal-validation normal clips (same unit,
 `val_scores_seg16`) have FPR 5% / 1%; alarm rates are computed per fold model and averaged (no fold sees data it was
 trained on). v2 heads have no stored validation scores in this unit -> threshold 0.50 only.
-Outputs: results/unit_eval_{v3,v2}.json, results/exp19_unit_{v3,v2}.json (pre-registered secondary analyses, s11)
+Outputs: results/unit_eval_{v3,v2}.json, results/exp19_unit_{v3,v2}.json (planned secondary analyses, s11)
 Variant p (2026-11-28): --version p with MASK_VARIANT=p -> features/ft1p_s1/{external,ctrl} [::8] (as v3),
 checkpoints ft1p_s8__pd__*, outputs in results_p/.
 """

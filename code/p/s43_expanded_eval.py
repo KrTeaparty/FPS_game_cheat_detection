@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
-"""S43: pre-registered expanded same-match analysis (M1-M5) + normal-matchmaking control (N1, N2). 2026-12-01.
+"""S43: planned expanded same-match analysis (M1-M5) + normal-matchmaking control (N1, N2). 2026-12-01.
 
-Run once, after the inclusion cutoff recorded in protocol/PREREGISTRATION.md (2026-12-01 02:26 KST, before any score
+Run once, after the inclusion cutoff recorded in the analysis plan (2026-12-01 02:26 KST, before any score
 of the new matches was computed). Scoring is identical to s19 (variant p): stride-1 features [::8], 26-window chunks,
 training-loss pooling, 5-fold ensemble = mean of the 5 fold models' chunk probabilities; round score = mean chunk score;
 player score = mean of the player's round scores. Alarm thresholds: per-fold internal-validation FPR 5% (s19 definition,
 alarm rate averaged over the 5 fold models = the 37.03 % definition) and, for the ensemble scores, the mean of the 5 thresholds
-(alarm_extra, added 2026-12-01 after the Gate 5 audit: these pre-registered items were missing in the first run).
+(alarm_extra, added 2026-12-01: these planned items were missing in the first run).
 
-Pre-registered analyses (PREREGISTRATION.md, sections added 2026-11-30 / 12-01):
+Planned analyses (analysis plan, sections added 2026-11-30 / 12-01):
   primary   : matches where S ranks 1st among {S, C1, C2, C3} (player score), one-sided exact binomial, null 1/4, M1-M5
   co-report : the same on the new matches only (M3-M5)
   secondary : round ROC S vs C; same-round pairs (S - mean C); pooled player-level AUC (S only / S+S2 / repeated players
               counted once); S rank-1 rate; S2 rank among {S2, C1, C2, C3}; author-as-control sensitivity (S vs the other
               controls, null 1/3); per-match control alarm rate; C1 vs C3 per match (sign test); leave-one-match-out
               threshold (95th pct of the other matches' control chunks); spinbot rounds vs other rounds (same-round control
-              scores; M5 pre-registered, M1/M2 post hoc reported separately); operating table (review budgets).
+              scores; M5 planned, M1/M2 post hoc reported separately); operating table (review budgets).
   normal    : A_clean = normal-match K1-K3 chunk alarm rate vs A_ctrl = M1-M5 C1-C3 rate; verdict
               A_clean <= 10 % -> cheat-match context; A_clean >= 0.75 * A_ctrl -> matchmaking environment / new recording;
               otherwise (or if N1 and N2 fall in different verdict bands) -> indeterminate. Main head UR-DMU, single-fold mean.
@@ -177,7 +177,7 @@ def analyse(T, rows, per_fold, th):
             continue
         cs = lambda flag: [R(j) for j in iC if T[j][1] == m and srounds.get(T[j][3]) == flag]
         sp[m] = {"n_spin_rounds": int(sum(srounds.values())), "ctrl_mean_spin": float(np.mean(cs(True))), "ctrl_mean_other": float(np.mean(cs(False))),
-                 "diff": float(np.mean(cs(True)) - np.mean(cs(False))), "status": "pre-registered" if m in NEW else "post hoc (seen before)"}
+                 "diff": float(np.mean(cs(True)) - np.mean(cs(False))), "status": "planned" if m in NEW else "post hoc (seen before)"}
     res["spinbot"] = sp
     # operating table (ensemble chunks pooled over M1-M5 and ranked, as in s40)
     ch = []

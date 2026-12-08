@@ -1,6 +1,6 @@
 """S5: v3 head training (5-fold, Val-only checkpoint selection) with fixed val split and variable init seed.
 
-Pre-registered (PLAN_v3 sections 2-3):
+Planned (analysis plan sections 2-3):
   split 'pd'  : PRIMARY. player-cluster GroupKFold(5); abnormal matches whose players appear in Stage-1 FT data
                 (Bot_013/014/015/055/056/061) excluded -> 3,513 clips. Inner Val = GroupShuffleSplit(0.2) by cluster.
   split 'gkf' : SECONDARY. original match-level gkf_5fold_idx (3,580 clips) for continuity with v2.

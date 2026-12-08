@@ -3,7 +3,7 @@
 Input : features/ft1p_s8/hl/<id>.npy (s2_extract --set hl --mask p), protocol/hl_recording_metadata.csv,
         trained ft1p_s8 pd heads seed 2025 (5 fold models), results_p/unit_eval_p.json (Exp 19 chunks, s19).
 Scores per clip and head (float64 from pre-sigmoid logits, as s10/s29):
-  eval pooling  : MIL heads -> max over all windows, Direct MLP -> mean (pre-registered primary)
+  eval pooling  : MIL heads -> max over all windows, Direct MLP -> mean (planned primary)
   train pooling : 16 averaged segments, MIL top-2 mean / MLP mean (as s19 chunks; used for the like-for-like rule)
   5-fold ensemble = mean of the fold models' probabilities (primary); mean of single-fold metrics (secondary).
 Primary   : clip ROC-AUC, S clips vs control (C1-C3) clips; 95% CI by clip bootstrap WITHIN each player-match

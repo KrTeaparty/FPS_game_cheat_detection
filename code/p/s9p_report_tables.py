@@ -283,7 +283,7 @@ for ver, E in EXTS:
                    f"{pc(sf['neg_4s_fpr'])} / {sf['neg_4s_fp_per_hr']:.1f} / {pc(sf['round_roc'])} |")
 out.append("")
 
-# T7 post-hoc sensitivity: per-round pro FPR and leave-pro_r13-out (NOT pre-registered)
+# T7 post-hoc sensitivity: per-round pro FPR and leave-pro_r13-out (not in the analysis plan)
 from sklearn.metrics import roc_auc_score  # noqa: E402
 out.append("### T7. [추가 분석 — 사전 등록 항목 아님] 프로 라운드별 4s FPR과 pro_r13 제외 민감도 — 5폴드 앙상블\n")
 pro_ids = sorted(r["id"] for r in E3["heads"]["UR_DMU_seg16"]["rows_ens"] if r["group"] == "pro")

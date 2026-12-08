@@ -1,6 +1,6 @@
 """S21: checkpoint-selection sensitivity (UR-DMU, ft1_s8, pd, seeds 2025-2027).
 
-The pre-registered rule (s5) keeps the step with the best inner-val Acc@0.5 (tie -> F1), evaluated every 50 steps.
+The planned rule (s5) keeps the step with the best inner-val Acc@0.5 (tie -> F1), evaluated every 50 steps.
 Acc at a fixed threshold is a coarse, step-to-step noisy criterion: 18 of 130 primary folds picked step <= 100 of 3000.
 This script trains each fold ONCE with the s5 recipe (same splits, seeds, data, optimiser, steps) and keeps three
 checkpoints from the same trajectory:

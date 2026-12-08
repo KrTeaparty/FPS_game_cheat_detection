@@ -1,6 +1,6 @@
 """S7: external evaluation (pro 15R, cheat 24R, same-match control) for v2 and v3 heads.
 
-Pre-registered (PLAN_v3 section 4, protocol/PREREGISTRATION.md):
+Planned (analysis plan section 4):
   * per-head pooling matches training pooling: MIL heads -> max, Direct MLP -> mean
     (for both 4-s clip scores and whole-round sequence scores)
   * 4-s clip = 15 consecutive stride-8 windows (as rev_step16.infer_4s_clips)

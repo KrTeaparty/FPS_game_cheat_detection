@@ -1,4 +1,4 @@
-"""S6: metrics/statistics from S5 run JSONs (pre-registered, PLAN_v3 section 4).
+"""S6: metrics/statistics from S5 run JSONs (planned, analysis plan section 4).
 
 Library functions are pure (numpy/sklearn) so they can be parity-tested on v2 pooled scores first
 (see `--selftest_v2`): the v2 headline numbers (89.08 +/- 2.68, Pooled CI [87.55, 90.55], FPR 14.35 ...) must reproduce.

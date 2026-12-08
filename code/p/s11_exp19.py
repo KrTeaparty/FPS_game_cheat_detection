@@ -1,4 +1,4 @@
-"""S11: Exp 19 same-match control analysis exactly as protocol/PREREGISTRATION.md.
+"""S11: Exp 19 same-match control analysis exactly as in the analysis plan.
 
 Input : results/external_{ver}_pro_cheat_ctrl.json   (s7_external.py --version {ver} --groups pro,cheat,ctrl)
         protocol/ctrl_metadata_clean.json             (s8_ctrl_prepare.py; id, match, role, player_name, round)

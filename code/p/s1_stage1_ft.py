@@ -3,7 +3,7 @@
 Identical to rev_step11.run_phase_b_i3d_ft (same FT data, lobby-group GroupShuffleSplit(0.2, rs=42), dense
 stride-2 cache, random 16-frame window step 1|2, brightness/contrast jitter, AdamW 1e-4, wd 1e-3, cosine T_max=60,
 label smoothing 0.05, bs 8 x accum 2, AMP, 3 passes/epoch, early stop no_imp>=12 & ep>=20, Val-Acc selection)
-EXCEPT (pre-registered, PLAN_v3 section 2):
+EXCEPT (planned, analysis plan section 2):
   * NO horizontal flip
   * HUD masked with constant fill + Kinetics normalization (masked pixels = 0 after normalization)
 --mask v3 (default, unchanged v3 run) | v4 (2026-11-27: protocol/MASK_V4_FINAL.json = candidate E; outputs
