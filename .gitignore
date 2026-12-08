@@ -1,60 +1,17 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
+.ipynb_checkpoints/
 
-# Jupyter Notebook
-.ipynb_checkpoints
-*.ipynb
-
-# VS Code / IDE
+# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
 
-# Large Model / Data Files
+# Data, features and checkpoints (features are release assets)
+raw_data/
+features/
+*.npy
+*.zip
 *.pth
-!fc_weights.pth
 *.pt
 *.ckpt
-
-# Project specifics
-raw_data/
-
-# Feature directories filtering
-cs2_feat_*/
-compressed_features/*
-!compressed_features/cs2_feat_all.z*
-!compressed_features/cs2_feat_all.zip
-backup_before_cleaning/
-
-# Data directory filtering
-data/*
-!Sample_data/
-
-# List directory filtering
-list/*
-!list/cs2_feat_8_ft*.list
-!list/cs2_feat_16_ft*.list
-
-# Models directory filtering
-models/*
-!models/cs2_feat_*_fold*.pkl

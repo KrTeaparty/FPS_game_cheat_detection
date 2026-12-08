@@ -1,0 +1,2 @@
+# keep every file byte-for-byte so MANIFEST.sha256 matches on any OS
+* -text

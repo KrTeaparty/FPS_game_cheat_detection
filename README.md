@@ -1,78 +1,80 @@
-# FPS Game Cheat Detection
+# Code for "Beyond clip accuracy: HUD shortcut auditing and same-match evaluation for video-based first-person shooter cheat detection"
 
-An implementation of a Video-based Anomaly (Cheat/Bot) Detection model designed for First-Person Shooter (FPS) games, using human behavioral features extracted via 3D Convolutional Neural Networks (I3D).
+This repository holds the analysis code, the extracted I3D features (as release assets) and an anonymized subset of the video clips used in the paper. The scripts are the ones that were executed, with machine-specific absolute paths replaced by environment variables (see Notes). `ORIGINAL_SHA256.txt` lists the SHA-256 of each script as executed.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-red)
+The code of the earlier version of this project (master's thesis) is kept in the git history, at commit `ffc9bc9e`.
 
-## Overview
-This repository provides the core training and testing code for detecting cheats or bots in FPS games like Counter-Strike 2.
-1. **Feature Extraction**: Extracting 1024-dimensional clip-level spatiotemporal features from raw match videos using an I3D model. We compare non-fine-tuned (`ft0`) and fine-tuned (`ft1`) variations.
-2. **Anomaly Detection (5-Fold Cross Validation)**: Training an anomaly detection network using the extracted features. A Match-level GroupKFold strategy is applied so that training and validation videos from the same match do not overlap.
+## Data
+### Sample clips (`Sample_data/`)
+Ten clips from the internal data set, chosen at random (5 Normal, 5 Cheat), 1920x1080 at 30 fps. `clips.csv` gives each clip's class and the cross-validation fold in which it was a test clip.
+- The HUD regions removed by mask P are painted black.
+- Player name tags above characters are pixelated. Boxes were marked by hand on every frame and checked frame by frame.
+- The outlines visible through walls come from the replay viewer's x-ray option used when the videos were rendered, not from a cheat.
 
-## Repository Structure
+### Extracted I3D features (release assets)
+The features are attached to the GitHub release [`features-v1`](https://github.com/KrTeaparty/FPS_game_cheat_detection/releases/tag/features-v1). Each `.npy` file is a float32 array of shape (number of snippets, 1024).
+
+| File | Contents |
+|---|---|
+| `features_internal_s8.zip` (426 MB) | `internal_s8/`: 3,580 internal clips, stride 8 (2,131 Cheat, 1,449 Normal; 3,513 used in the analysis). `clips.csv`: class, match, anonymous player cluster (254), test fold, whether the clip is in the analysis. `mask_P.json`: mask P rectangles as (y1, y2, x1, x2) in the 224x224 input |
+| `features_samematch_s1_controls.zip` (1.57 GB) | `samematch_s1/`: control players of matches M1–M8, stride 1 |
+| `features_samematch_s1_cheaters_normal_pro.zip` (1.34 GB) | `samematch_s1/`: cheaters of M1–M8, players of normal matches, and professional matches, stride 1 |
+
+`samematch_s1/rounds.csv` (in both same-match archives) lists each file's group (`cheat`, `ctrl`, `norm`, `pro`), match, role and round, and whether the match was cancelled for cheating. Roles: `S` is the cheater evaluated in the paper, `S2` a second cheater in the same match, `C1`–`C3` the controls, `K1`–`K3` players of normal matches. Extract both archives into the same folder.
+
+SHA-256 of the archives:
 ```
-├── gkf_splits/                              # Pickled index files containing Match-level Fold splits
-├── list/                                    # Text files containing data paths for data loaders
-├── models/                                  # Trained 5-Fold UR-DMU models
-├── outputs/                                 # Evaluation results (Precision, Recall, F1, Accuracy)
-├── synthetic_results/                       # ROC-AUC graphs and subplots for Test videos
-├── synthetic_test_data/                     # Raw ground-truth arrays and .mp4s for Synthetic Testing
-├── compressed_features/                     # Directory for split zip archives (Raw features)
-├── auto_train_5fold.py                      # Main script: GroupKFold 5-Fold CV Training (RAM Cached)
-├── generate_lists_and_gkf.py                # Script to generate Match-level splits
-├── i3d_finetuning.py                        # I3D Fine-tuning script
-├── feature_extraction_v2.py                 # Feature extraction script with frozen FC weights
-├── create_synthetic_test.py / eval_synthetic.py # Scripts for creating and evaluating synthetic test videos
-├── dataset_loader.py                        # Dataloader with high-performance RAM caching
-├── model.py                                 # Core Cheat Detection Network Architecture
-├── best_i3d_model_v4.pth                    # Fine-tuned I3D backbone
-├── fc_weights.pth                           # Seeded Random Projection weights
-└── requirements.txt                         # Package dependencies
+9841be00b697107af89d875d3f228695e901c3482f0bf69277bb5796703b5190  features_internal_s8.zip
+dcb285ccd10b98725c18615d6a72a026a247fb481c569847e79d3c9838bbabf1  features_samematch_s1_controls.zip
+d4932e284435ae4734de87e28296e97e5f7e3bdc6a8f96d4ae869566573d12a9  features_samematch_s1_cheaters_normal_pro.zip
 ```
 
-## Dataset & Models Preparation
+Raw videos, replays, checkpoints and player names are not released.
 
-1. **Features & Maps (`compressed_features/cs2_feat_8_ft0.zip`, `list/`)**
-   We have included the extracted video features `.npy` and map lists (strides 8, 16) in this repository so you can reproduce the results immediately.
-   Due to GitHub's directory file limits, all features (`cs2_feat_*`) have been bundled into a single split zip archive placed inside the `compressed_features` directory. Please extract this multi-part archive into the project root directory before running the code.
-2. **Pre-trained Weights & Models (`models/`, `pth`)**
-   The evaluations for strides 8 and 16 under both fine-tuning setups are provided in the `models/` directory. You can use the included `best_i3d_model_v4.pth` backbone for any new video extractions.
-
-## Usage
-
-### 1. Environments
-Please ensure you have Python 3.10+ and an environment capable of running PyTorch 2.5+. You can install the required packages using the `requirements.txt` file.
-```bash
-pip install -r requirements.txt
+## Check the files (no installation needed)
 ```
-
-### 2. Training & Evaluation (Main Pipeline)
-The entire training and testing process is automated through Match-level 5-Fold Cross Validation.
-
-```bash
-python auto_train_5fold.py
+python verify_package.py --json-only
 ```
-This script will automatically:
-* Load data using the optimized RAM-caching `dataset_loader.py`.
-* Read Match-level split indices from `gkf_splits/gkf_5fold_idx.pickle`.
-* Iterate over different strides (8, 16) and configurations (`ft0`, `ft1`).
-* Output `Accuracy`, `Precision`, `Recall`, and `F1-Score` to the `outputs/` directory.
+Uses the Python standard library only. Exit code 0 and `"pass": true` mean every file in the repository matches `MANIFEST.sha256`.
 
-### 3. Feature Extraction
-To fine-tune the model and extract features from your own game videos, use:
-```bash
-python i3d_finetuning.py
-python feature_extraction_v2.py
-```
+## Layout
+- `code/p/`: experiment scripts
+- `code/base/`: modules of the original pipeline that the scripts import (traced automatically with Python AST)
+- `code/audit/`: map-cue audit script and its shared module
+- `Sample_data/`: anonymized sample clips
+- `requirements.txt`: dependencies
+- `third_party_SOURCES.txt`: source and commit of the official baseline implementations (RTFM, MGFN, Sultani)
 
-### 4. Synthetic Video Evaluation (ROC-AUC)
-To reconstruct the time-series anomaly detection evaluation and plot graphs:
-```bash
-python eval_synthetic.py
-```
-Outputs are saved as high-resolution images in `synthetic_results/`.
+## Scripts by manuscript section
+| Section | Scripts (`code/p/`) |
+|---|---|
+| Shared settings, HUD mask P | `v3_common.py` |
+| 2.2 I3D fine-tuning and feature extraction | `s1_stage1_ft.py`, `s2_extract.py` |
+| 2.2.3, 2.4 Heads (8), splits, inner-validation checkpoint selection, group-leakage check, official baselines | `s5_heads.py`, `s5b_baselines.py`, `baselines_official.py` |
+| 2.3, 3.1 HUD leakage audit: narrower-mask edge leak | `s22_mask_edge_check.py`, `s23_mask_edge_scan.py`, `s24_widened_mask_eval.py` |
+| 2.3, 3.1 Block information scan and mask P design | `s25_info_scan.py`, `s26_mask_scan2.py`, `s27_transfer_check.py` |
+| 2.3, 3.1 Planted-cue test, reliance on remaining weak blocks | `s39_planted_cue.py`, `s31_weak_block_reliance.py` |
+| 2.4.7 Statistics (pooled / fold mean, cluster bootstrap, permutation test), CI checks | `s6_metrics.py`, `s34_ci_check.py` |
+| 3.2 Clip and match results, result tables | `s9p_report_tables.py`, `s9p_extra_tables.py`, `verify_report_p.py` |
+| 3.2 Stride and segment-count sensitivity | `s20_urdmu_segments.py` |
+| 3.2 Checkpoint-selection sensitivity | `s21_selection_sensitivity.py`, `s21b_selection_summary.py` |
+| 3.2 Robustness to resolution, compression and cropping | `s12_confounders.py`, `s35_codec_compare.py` |
+| 3.2.3 Recording-session checks (collection period, game update, map cue) | `s16_temporal_confound.py`, `s42_patch_window.py`, `code/audit/a4_meta_cues.py` |
+| 3.2 Label audit sample (the answer key is not included) | `s17_label_audit_pack.py` |
+| 2.4.5, 3.3 Same-match evaluation: recording preparation, scoring | `s8_ctrl_prepare.py`, `s32_reencode_eval_rounds.py`, `s10_rescore.py`, `s7_external.py`, `s19_unit_eval.py` |
+| 2.4.5, 3.3 Same-match matches M1–M8 (all heads) | `s11_exp19.py`, `s43_expanded_eval.py`, `s50_intake_check.py`, `s49_new_matches_eval.py`, `run_new_matches.sh` |
+| 3.3, 3.4 Cancelled-match primary analysis, kill-count check, alarm rates on M1–M8 | `s51_revision_checks.py` |
+| 2.4.6, 3.4 Fixed-threshold alarm rate, review table | `s43_expanded_eval.py`, `s40_operating_table.py`, `s41_spin_ctrl_explore.py` |
+| 3.5 Temporal localization | `s14_stride_localization.py` |
+| 3.6 Calibration and PPV, processing time | `s15_calibration_ppv_types.py`, `s13_timing.py` |
+| Highlight-clip control | `s33_exp20.py`, `s28_check_hl_clips.py` |
+| Figures | `s37_figures.py`, `s38_fig_cheat_candidates.py`, `s38b_r11_sheet.py`, `s38c_fig1a_wallhack.py` |
+| Run order | `run_full_p.sh`, `run_after_full_p.sh`, `run_report_p.sh`, `run_chain_extract.sh`, `run_p_probe_ft0.sh`, `run_s31_hud.sh`, `run_new_matches.sh` |
+
+## Notes
+- Set these environment variables before running: `REPO_ROOT` (folder that contains `raw_data/`, the raw videos, which are not released), `EXP_ROOT` (experiment folder that contains `rev3_clean_rerun_and_control/`), `TORCH_HUB_DIR` (local copy of facebookresearch/pytorchvideo), `PYTHON` (interpreter for the `run_*.sh` scripts). The scripts read raw videos and intermediate results that are not released; the extracted features above are the inputs of the head training and evaluation steps.
+- Results with mask P were produced with the environment variable `MASK_VARIANT=p` (results folder `results_p/`; the default is the narrower mask). The narrower-mask leak checks (s22–s24) ran with the default.
+- `s43_expanded_eval.py` reads an author identifier from the environment variable `AUTHOR_KEY`; no player names are stored in the code.
 
 ## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License. See [LICENSE](LICENSE).

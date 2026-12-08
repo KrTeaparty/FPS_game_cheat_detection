@@ -1,0 +1,4 @@
+# official baseline code used (with listed minimal changes) by code/p/baselines_official.py
+RTFM	https://github.com/tianyu0207/RTFM	cf938f4c38c908ba19936ecfc60d54de7da0d8b9
+MGFN	https://github.com/carolchenyx/MGFN.	98e9389e7f7f52aad401c81457fc286653de9990
+Sultani	https://github.com/WaqasSultani/AnomalyDetectionCVPR2018	8aa957cdaa7eac821e07115fe63920c3b07da59d
