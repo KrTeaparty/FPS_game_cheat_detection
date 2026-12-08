@@ -55,7 +55,7 @@ Uses the Python standard library only. Exit code 0 and `"pass": true` mean every
 | 2.3, 3.1 Block information scan and mask P design | `s25_info_scan.py`, `s26_mask_scan2.py`, `s27_transfer_check.py` |
 | 2.3, 3.1 Planted-cue test, reliance on remaining weak blocks | `s39_planted_cue.py`, `s31_weak_block_reliance.py` |
 | 2.4.7 Statistics (pooled / fold mean, cluster bootstrap, permutation test), CI checks | `s6_metrics.py`, `s34_ci_check.py` |
-| 3.2 Clip and match results, result tables | `s9p_report_tables.py`, `s9p_extra_tables.py`, `verify_report_p.py` |
+| 3.2 Clip and match results, result tables | `s9p_report_tables.py`, `s9p_extra_tables.py` |
 | 3.2 Stride and segment-count sensitivity | `s20_urdmu_segments.py` |
 | 3.2 Checkpoint-selection sensitivity | `s21_selection_sensitivity.py`, `s21b_selection_summary.py` |
 | 3.2 Robustness to resolution, compression and cropping | `s12_confounders.py`, `s35_codec_compare.py` |
@@ -64,11 +64,11 @@ Uses the Python standard library only. Exit code 0 and `"pass": true` mean every
 | 2.4.5, 3.3 Same-match evaluation: recording preparation, scoring | `s8_ctrl_prepare.py`, `s32_reencode_eval_rounds.py`, `s10_rescore.py`, `s7_external.py`, `s19_unit_eval.py` |
 | 2.4.5, 3.3 Same-match matches M1–M8 (all heads) | `s11_exp19.py`, `s43_expanded_eval.py`, `s50_intake_check.py`, `s49_new_matches_eval.py`, `run_new_matches.sh` |
 | 3.3, 3.4 Cancelled-match primary analysis, kill-count check, alarm rates on M1–M8 | `s51_revision_checks.py` |
-| 2.4.6, 3.4 Fixed-threshold alarm rate, review table | `s43_expanded_eval.py`, `s40_operating_table.py`, `s41_spin_ctrl_explore.py` |
+| 2.4.6, 3.4 Fixed-threshold alarm rate, review table | `s43_expanded_eval.py`, `s40_operating_table.py` |
 | 3.5 Temporal localization | `s14_stride_localization.py` |
 | 3.6 Calibration and PPV, processing time | `s15_calibration_ppv_types.py`, `s13_timing.py` |
 | Highlight-clip control | `s33_exp20.py`, `s28_check_hl_clips.py` |
-| Figures | `s37_figures.py`, `s38_fig_cheat_candidates.py`, `s38b_r11_sheet.py`, `s38c_fig1a_wallhack.py` |
+| Figures | `s37_figures.py`, `s38c_fig1a_wallhack.py` |
 | Run order | `run_full_p.sh`, `run_after_full_p.sh`, `run_report_p.sh`, `run_chain_extract.sh`, `run_p_probe_ft0.sh`, `run_s31_hud.sh`, `run_new_matches.sh` |
 
 ## Notes
